@@ -1,0 +1,268 @@
+:root {
+	--bg: #f8f7f3;
+	--text: #1b1d21;
+	--muted: #555d69;
+	--card: #ffffff;
+	--border: #d8d4cc;
+	--accent: #007f5f;
+	--accent-2: #ffb703;
+}
+
+* { box-sizing: border-box; }
+
+body {
+	margin: 0;
+	font-family: "Avenir Next", "Segoe UI", sans-serif;
+	color: var(--text);
+	background:
+		radial-gradient(circle at 15% 15%, rgba(255, 183, 3, 0.15), transparent 30%),
+		radial-gradient(circle at 85% 5%, rgba(0, 127, 95, 0.18), transparent 34%),
+		var(--bg);
+	min-height: 100vh;
+}
+
+.container {
+	width: min(1200px, 92vw);
+	margin: 0 auto;
+	padding: 3rem 0 4rem;
+}
+
+h1 {
+	margin: 0 0 0.5rem;
+	font-size: clamp(2rem, 3.8vw, 3rem);
+	letter-spacing: 0.02em;
+}
+
+.subtitle {
+	margin: 0 0 2rem;
+	color: var(--muted);
+	font-size: 1.05rem;
+}
+
+.grid {
+	display: grid;
+	gap: 1.2rem;
+	grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+}
+
+.card {
+	background: var(--card);
+	border: 1px solid var(--border);
+	border-radius: 16px;
+	overflow: hidden;
+	display: flex;
+	flex-direction: column;
+	box-shadow: 0 14px 36px rgba(16, 22, 28, 0.08);
+	transform: translateY(8px);
+	opacity: 0;
+	animation: appear 500ms ease forwards;
+}
+
+.grid .card:nth-child(2) { animation-delay: 70ms; }
+.grid .card:nth-child(3) { animation-delay: 140ms; }
+.grid .card:nth-child(4) { animation-delay: 210ms; }
+
+@keyframes appear {
+	to {
+		transform: translateY(0);
+		opacity: 1;
+	}
+}
+
+.cover {
+	aspect-ratio: 16 / 9;
+	width: 100%;
+	object-fit: cover;
+	background: linear-gradient(130deg, #f5eecf, #dcefe8 55%, #f0dbc7);
+}
+
+.placeholder {
+	display: grid;
+	place-items: center;
+	color: #5f6d63;
+	font-weight: 600;
+	letter-spacing: 0.03em;
+}
+
+.content {
+	padding: 1rem 1rem 1.1rem;
+	display: flex;
+	flex-direction: column;
+	gap: 0.65rem;
+	flex: 1;
+}
+
+.title {
+	margin: 0;
+	font-size: 1.15rem;
+	line-height: 1.35;
+}
+
+.description {
+	margin: 0;
+	color: var(--muted);
+	line-height: 1.5;
+	font-size: 0.96rem;
+	flex: 1;
+}
+
+.footer {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 0.5rem;
+	padding-top: 0.1rem;
+}
+
+.path {
+	color: #66717f;
+	font-size: 0.8rem;
+	overflow: hidden;
+	text-overflow: ellipsis;
+	white-space: nowrap;
+	max-width: 55%;
+}
+
+.actions {
+	display: flex;
+	gap: 0.4rem;
+}
+
+.install {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	text-decoration: none;
+	border-radius: 999px;
+	padding: 0.45rem 0.75rem;
+	font-size: 0.84rem;
+	font-weight: 700;
+	border: 0;
+	cursor: pointer;
+	color: #f8fffc;
+	background: linear-gradient(145deg, #1f8a70, #147a63);
+}
+
+dialog {
+	border: 0;
+	border-radius: 16px;
+	padding: 0;
+	width: min(560px, 92vw);
+	background: #fffef9;
+	box-shadow: 0 40px 80px rgba(15, 24, 32, 0.35);
+}
+
+dialog::backdrop {
+	background: rgba(20, 26, 34, 0.45);
+	backdrop-filter: blur(2px);
+}
+
+.modal-head {
+	padding: 1.1rem 1.2rem;
+	border-bottom: 1px solid #e7e1d7;
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	gap: 1rem;
+}
+
+.modal-title {
+	margin: 0;
+	font-size: 1.2rem;
+}
+
+.modal-close {
+	border: 0;
+	background: #efe9dd;
+	color: #3a4758;
+	width: 32px;
+	height: 32px;
+	border-radius: 50%;
+	cursor: pointer;
+	font-size: 1rem;
+}
+
+.modal-body {
+	padding: 1.1rem 1.2rem 1.2rem;
+	display: grid;
+	gap: 0.9rem;
+}
+
+.field {
+	display: grid;
+	gap: 0.36rem;
+}
+
+.field label {
+	font-size: 0.87rem;
+	font-weight: 700;
+	color: #2f3a46;
+}
+
+.field input {
+	width: 100%;
+	border: 1px solid #d3cbc0;
+	border-radius: 10px;
+	padding: 0.62rem 0.72rem;
+	font: inherit;
+	background: #fff;
+}
+
+.field input[readonly] {
+	background: #f4f1ea;
+	color: #4c5a69;
+}
+
+.help {
+	font-size: 0.8rem;
+	color: #657486;
+	margin: -0.2rem 0 0;
+}
+
+.modal-actions {
+	display: flex;
+	justify-content: flex-end;
+	gap: 0.6rem;
+	padding-top: 0.5rem;
+}
+
+.ghost,
+.primary {
+	border: 0;
+	border-radius: 999px;
+	padding: 0.52rem 0.9rem;
+	font-weight: 700;
+	cursor: pointer;
+}
+
+.ghost {
+	background: #ece8df;
+	color: #33414e;
+}
+
+.primary {
+	background: linear-gradient(145deg, #1f8a70, #147a63);
+	color: #fff;
+}
+
+.status {
+	min-height: 1.3rem;
+	font-size: 0.86rem;
+	font-weight: 600;
+}
+
+.status.ok { color: #0f7a5f; }
+.status.err { color: #a7263d; }
+.status a {
+	color: inherit;
+	font-weight: 700;
+}
+
+.empty {
+	border: 2px dashed var(--border);
+	border-radius: 14px;
+	padding: 2rem;
+	text-align: center;
+	color: var(--muted);
+	background: rgba(255, 255, 255, 0.6);
+}
